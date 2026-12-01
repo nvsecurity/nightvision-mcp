@@ -99,6 +99,9 @@ test('server boots, advertises the tools capability, and lists the tool set', {
     });
     assert.ok(init.result?.serverInfo?.name, 'serverInfo.name is present');
     assert.ok(init.result?.capabilities?.tools, 'tools capability is advertised');
+    const instructions: string = init.result?.instructions ?? '';
+    assert.match(instructions, /Never call the NightVision REST API directly/, 'instructions route agents away from raw REST calls');
+    assert.match(instructions, /scan-configuration/, 'instructions name the setup skill');
 
     // The advertised version is sourced from package.json (single source of
     // truth), so the handshake must report exactly the package version.

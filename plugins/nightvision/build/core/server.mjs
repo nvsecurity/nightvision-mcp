@@ -48577,6 +48577,13 @@ function packageVersion() {
     return "0.0.0";
   }
 }
+var SERVER_INSTRUCTIONS = [
+  "Use these tools for all NightVision work: projects, targets, app logins, crawler paths, traffic recordings, starting and watching scans, findings and reports.",
+  "Use the nightvision CLI only for a step no tool here covers (creating a project, changing a target's URL, spec or scope exclusions, a --login-check), and say which step.",
+  "Never call the NightVision REST API directly with curl or a script: the tools validate input, keep secrets out of the conversation and fence content that came from the scanned app.",
+  "Where the NightVision skills are installed, load the matching one before the first call: scan-configuration to set up a scan, app-security-scan to scan an app you are building, scan-triage for results, scan-report for a shareable report, source-intelligence for API specs, verify-fix to retest a finding.",
+  "For an authenticated scan, log in as a dedicated scan account that has representative data, check the login before the full scan, and for a single-page app scan both the app host and its API host."
+].join(" ");
 function createServer() {
   const server = new McpServer({
     name: "NightVision Scanner",
@@ -48584,7 +48591,8 @@ function createServer() {
   }, {
     capabilities: {
       tools: {}
-    }
+    },
+    instructions: SERVER_INSTRUCTIONS
   });
   return server;
 }
