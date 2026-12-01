@@ -4,5 +4,5 @@
   "entrypoint": "src/index.ts",
   "builder": "esbuild@0.28.1",
   "bundle": "build/core/server.mjs",
-  "sha256": "32068885b39f98761ec4087448704fa78107f529fce660afb0fafc2160e21e11"
+  "sha256": "e13f09ceb8f0c8d5e2788a9e23427f7d265827ba4f5bc4b14ca78e5023680119"
 }
